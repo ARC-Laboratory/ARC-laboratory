@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC Laboratory — Custom LiFePO₄ Batteries &amp; Off-Grid Power · Volcán, Panamá</title>
+<meta name="description" content="Custom-built LiFePO₄ home battery backups and off-grid solar systems in Volcán, Panamá. Modular, repairable, and designed to last decades.">
+<meta name="theme-color" content="#05040b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 470'%3E%3Crect width='1000' height='470' fill='%2305040b'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='30' stroke-linecap='square'%3E%3Cpath d='M62 440 V64 H938 V262'/%3E%3Cpath d='M150 404 V128 H318 V404'/%3E%3Cpath d='M196 300 H272'/%3E%3Cpath d='M376 404 V128 H545 V262 H452 L586 404'/%3E%3Cpath d='M800 128 H626 V404 H800'/%3E%3C/g%3E%3Cpath d='M888 264 H988 L938 380 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================
+   ARC Laboratory
+   Palette: midnight purple · black · white
+   Single-file build: all pages are hash-routed views.
+   ========================================================== */
+:root{
+  --ink:#05040b;
+  --night:#0b0919;
+  --violet:#8277d0;
+  --violet-dim:#3b3568;
+  --text:#f4f3fa;
+  --muted:#aeabc8;
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --panel:rgba(9,7,20,.58);
+  --panel-solid:rgba(9,7,20,.82);
+  --max:1120px;
+  --header-h:64px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+/* ---------- Background (purple ink) ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--ink)}
+.bg-img{
+  position:absolute;inset:-12%;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  filter:blur(7px) brightness(.55) saturate(.85);
+  will-change:transform;opacity:0;transition:opacity 1.2s ease;
+}
+/* Fallback texture: procedurally generated ink cloud (SVG turbulence) */
+.bg-img{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0038 0.0062' numOctaves='5' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.05 0.07 0.16 0.34 0.62 0.95'/%3E%3CfeFuncG type='table' tableValues='0.05 0.06 0.14 0.28 0.52 0.92'/%3E%3CfeFuncB type='table' tableValues='0.13 0.17 0.34 0.58 0.78 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='1400' height='1400' filter='url(%23f)'/%3E%3C/svg%3E")}
+body.has-photo .bg-img{background-image:url("assets/color-scheme.jpg")}
+.bg-img.one{animation:driftA 80s ease-in-out infinite alternate}
+.bg-img.two{
+  opacity:0;mix-blend-mode:screen;
+  filter:blur(16px) brightness(.5) saturate(.8) hue-rotate(12deg);
+  animation:driftB 110s ease-in-out infinite alternate;
+}
+.bg-veil{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(5,4,11,0) 0%,rgba(5,4,11,.55) 68%,rgba(5,4,11,.92) 100%),
+    linear-gradient(180deg,rgba(5,4,11,.6) 0%,rgba(5,4,11,.18) 42%,rgba(5,4,11,.72) 100%);
+}
+body.is-ready .bg-img.one{opacity:.85}
+body.is-ready .bg-img.two{opacity:.35}
+@keyframes driftA{
+  from{transform:scale(1.06) translate3d(-1.5%,-1%,0) rotate(0deg)}
+  to  {transform:scale(1.22) translate3d(1.6%,1.6%,0) rotate(1.6deg)}
+}
+@keyframes driftB{
+  from{transform:scaleX(-1) scale(1.16) translate3d(2%,1%,0) rotate(0deg)}
+  to  {transform:scaleX(-1) scale(1.05) translate3d(-2%,-1.6%,0) rotate(-1.6deg)}
+}
+/* ---------- Logo (inline SVG mark, always white) ---------- */
+.logo{display:block;color:#fff}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.logo-sm{height:26px;width:55px}
+.logo-lg{width:min(520px,80vw);margin-inline:auto}
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,4,11,.55);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+.bar{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand-word{font-family:var(--mono);font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:28px}
+.nav a{
+  font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav a:hover,.nav a.is-current{color:var(--text);border-color:var(--violet)}
+/* ---------- Routes ---------- */
+.route[hidden]{display:none}
+.route{animation:fade .55s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* ---------- Hero ---------- */
+.hero{
+  min-height:calc(100svh - var(--header-h));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 24px 96px;position:relative;
+}
+.hero-word{margin:20px 0 0;font-family:var(--mono);font-size:.9rem;letter-spacing:.7em;text-transform:uppercase;color:var(--muted);padding-left:.7em}
+.hero-line{margin:44px 0 6px;font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:300;letter-spacing:.01em}
+.hero-sub{margin:0;color:var(--muted);font-size:.95rem}
+.scroll-cue{
+  position:absolute;bottom:32px;left:50%;width:22px;height:36px;margin-left:-11px;
+  border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;padding:0;
+}
+.scroll-cue span{
+  position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:var(--text);
+  border-radius:2px;animation:cue 2.4s ease-in-out infinite;
+}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* ---------- Pillars ---------- */
+.pillar{display:grid;grid-template-columns:72px 1fr;gap:8px 24px;padding:56px 0;border-top:1px solid var(--line-soft)}
+.pillar-num{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;color:var(--violet);padding-top:10px}
+.pillar h2{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;letter-spacing:.01em}
+.pillar p{margin:0 0 20px;max-width:58ch;color:var(--muted)}
+.pillar-feature{padding:72px 0}
+.pillar-feature h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.pillar-feature .calc-slot{grid-column:1 / -1;margin-top:28px}
+.pillar-quiet{padding:40px 0 72px}
+.pillar-quiet h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.pillar-quiet p{font-size:.95rem}
+.link-arrow{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--violet);
+  display:inline-flex;gap:10px;align-items:center;background:none;border-top:0;border-left:0;border-right:0;
+  cursor:pointer;color:inherit;transition:gap .2s,color .2s;
+}
+.link-arrow::after{content:"→"}
+.link-arrow:hover{gap:16px;color:#fff}
+/* ---------- Calculator slot ---------- */
+.calc-slot{
+  position:relative;border:1px solid rgba(255,255,255,.22);border-radius:4px;
+  background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  overflow:hidden;
+}
+.calc-slot.is-live{border-color:var(--line)}
+.calc-slot{min-height:240px}
+.calc-slot::before,.calc-slot::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--violet);pointer-events:none;z-index:2}
+.calc-slot::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.calc-slot::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.calc-placeholder:empty::after{
+  content:"Calculator mount";display:grid;place-items:center;min-height:240px;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.28);
+}
+.calc-frame{display:block;width:100%;border:0;background:transparent}
+.calc-stage{margin:8px 0 72px}
+/* built-in calculator */
+.calc{display:grid;grid-template-columns:1.25fr .9fr;gap:0}
+.calc-build{padding:22px 24px 26px;border-right:1px solid var(--line-soft)}
+.calc-side{padding:22px 24px 26px;background:rgba(255,255,255,.02)}
+.calc-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.calc-title{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.calc-hint{color:var(--muted);font-size:.82rem}
+.load-list{display:flex;flex-direction:column;gap:6px;max-height:290px;overflow:auto;margin:0 0 14px;padding-right:4px}
+.load-row{
+  display:grid;grid-template-columns:1fr 74px 46px 62px 58px 26px;gap:8px;align-items:center;
+  padding:7px 8px;border:1px solid var(--line-soft);border-radius:3px;background:rgba(255,255,255,.025);
+}
+.load-row input{background:transparent;border:0;border-bottom:1px solid var(--line-soft);color:var(--text);padding:3px 2px;font-family:var(--mono);font-size:.82rem;width:100%}
+.load-row input:focus{outline:none;border-bottom-color:var(--violet)}
+.load-row input[type=text]{font-family:var(--sans);font-size:.9rem}
+.load-row .unit{position:relative}
+.load-row .unit::after{content:attr(data-u);position:absolute;right:2px;bottom:4px;font-family:var(--mono);font-size:.6rem;color:var(--muted);pointer-events:none}
+.load-row .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:2px}
+.load-row .x:hover{color:#fff}
+.load-head{display:grid;grid-template-columns:1fr 74px 46px 62px 58px 26px;gap:8px;padding:0 8px 4px;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.calc-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.select,.btn{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:2px;padding:9px 12px;cursor:pointer;
+}
+.select option{background:#0b0919;color:var(--text)}
+.btn:hover,.select:hover{border-color:var(--violet)}
+.btn-solid{background:rgba(130,119,208,.2);border-color:var(--violet)}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.readouts div{padding:12px 13px;border:1px solid var(--line-soft);border-radius:3px;background:rgba(255,255,255,.025)}
+.readouts span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.readouts b{font-family:var(--mono);font-weight:400;font-size:1.3rem;color:var(--text)}
+.readouts .hi{border-color:var(--violet-dim);background:rgba(130,119,208,.1)}
+.readouts .hi b{color:#fff}
+.sliders{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
+.sl label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sl label b{color:var(--text);font-weight:400}
+.sl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--line);border-radius:2px;outline:none}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--violet);cursor:pointer;border:0}
+.sl input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--violet);cursor:pointer;border:0}
+.volts{display:flex;gap:8px;margin-bottom:18px}
+.volts button{
+  flex:1;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;padding:8px 0;cursor:pointer;
+  background:transparent;border:1px solid var(--line);border-radius:2px;color:var(--muted);
+}
+.volts button.is-active{color:var(--text);background:rgba(130,119,208,.18);border-color:var(--violet)}
+.calc-note2{color:var(--muted);font-size:.82rem;margin:0}
+.calc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:99;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--panel-solid);border:1px solid var(--violet);border-radius:3px;padding:11px 18px;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- Inner page head ---------- */
+.page-head{padding:88px 0 40px;max-width:760px}
+.eyebrow{margin:0 0 14px;font-family:var(--mono);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--violet)}
+.page-head h1{margin:0 0 20px;font-size:clamp(2rem,4.6vw,3.3rem);font-weight:300;line-height:1.15}
+.lead{margin:0;color:var(--muted);font-size:1.08rem}
+.section-title{font-weight:300;font-size:1.6rem;margin:72px 0 24px;padding-top:32px;border-top:1px solid var(--line-soft)}
+.aside{color:var(--muted);font-size:.95rem;margin:0 0 72px}
+.aside a{border-bottom:1px solid var(--violet);text-decoration:none}
+/* ---------- Filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 32px}
+.chip{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:2px;
+  padding:9px 16px;cursor:pointer;transition:all .2s;
+}
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.chip.is-active{color:var(--text);background:rgba(130,119,208,.18);border-color:var(--violet)}
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.card{
+  display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .25s,translate .25s;padding:0;margin:0;
+}
+.card:hover,.card:focus-visible{border-color:var(--violet);translate:0 -3px;outline:none}
+.thumb{position:relative;aspect-ratio:4/3;background:#0a0816;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:scale .6s;filter:saturate(.85) contrast(1.02)}
+.card:hover .thumb img{scale:1.04}
+.thumb.missing::after{
+  content:"photo";position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.25);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px);
+}
+.badge{
+  position:absolute;top:12px;left:12px;z-index:1;
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 9px;border-radius:2px;background:rgba(5,4,11,.75);border:1px solid var(--line);
+}
+.count{position:absolute;bottom:12px;right:12px;z-index:1;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:4px 8px;border-radius:2px;background:rgba(5,4,11,.75);color:var(--muted)}
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:1.2rem;font-weight:400;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tags span{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.tags span+span::before{content:"/";margin-right:8px;color:var(--line)}
+.meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card-link{margin-top:8px;align-self:flex-start;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--violet);padding-bottom:3px}
+.card-link.is-off{border-color:var(--line);color:var(--muted);pointer-events:none}
+.card.static{cursor:default}
+.card.static:hover{translate:none;border-color:var(--line-soft)}
+.card.static:hover .thumb img{scale:1}
+/* ---------- Principles ---------- */
+.principles{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px;
+  margin:96px 0;padding:40px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+}
+.principles h3{margin:0 0 8px;font-family:var(--mono);font-weight:400;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.principles p{margin:0;color:var(--muted);font-size:.93rem}
+/* ---------- Channels ---------- */
+.channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
+.channel{
+  display:flex;flex-direction:column;gap:8px;padding:24px;text-decoration:none;
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:4px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .25s,translate .25s;
+}
+.channel:hover{border-color:var(--violet);translate:0 -3px}
+.channel h3{margin:0;font-weight:400;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+.channel h3::after{content:"↗";color:var(--violet);font-size:1rem}
+.channel p{margin:0;color:var(--muted);font-size:.93rem}
+.channel.is-off{opacity:.55;pointer-events:none}
+/* ---------- Lightbox ---------- */
+.lightbox{
+  width:min(980px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:4px;
+  background:#09071a;color:var(--text);overflow:auto;position:relative;
+}
+.lightbox::backdrop{background:rgba(3,2,8,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lb-close{
+  position:absolute;top:10px;right:12px;z-index:3;width:38px;height:38px;border-radius:2px;
+  border:1px solid var(--line);background:rgba(5,4,11,.7);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer;
+}
+.lb-media{position:relative;background:#05040b;display:grid;place-items:center;max-height:62vh}
+.lb-media img{max-height:62vh;width:auto;max-width:100%;object-fit:contain}
+.lb-nav{position:absolute;top:50%;translate:0 -50%;width:40px;height:56px;border:1px solid var(--line);background:rgba(5,4,11,.7);color:var(--text);font-size:1.8rem;cursor:pointer}
+.lb-nav.prev{left:12px}.lb-nav.next{right:12px}
+.lb-nav[hidden]{display:none}
+.lb-thumbs{display:flex;gap:8px;padding:12px 20px 0;overflow-x:auto}
+.lb-thumbs:empty{display:none}
+.lb-thumbs button{flex:0 0 72px;height:52px;padding:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#05040b;cursor:pointer;opacity:.6}
+.lb-thumbs button.is-active{opacity:1;border-color:var(--violet)}
+.lb-thumbs img{width:100%;height:100%;object-fit:cover}
+.lb-info{padding:20px 24px 28px}
+.lb-info h2{margin:0 0 6px;font-weight:300;font-size:1.7rem}
+.lb-caption{margin:0 0 16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);min-height:1em}
+#lb-body p{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0 0}
+.specs div{padding:12px 14px;border:1px solid var(--line-soft);border-radius:3px}
+.specs dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:2px 0 0}
+.specs:empty{display:none}
+/* ---------- Footer ---------- */
+.site-footer{margin-top:80px;border-top:1px solid var(--line-soft);background:rgba(5,4,11,.6);padding:36px 0 28px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot-id{display:flex;flex-direction:column;font-size:.92rem}
+.foot-id span{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:24px}
+.foot-links a{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.foot-links a:hover{color:var(--text)}
+.fine{width:min(var(--max),100% - 48px);margin:28px auto 0;color:rgba(255,255,255,.35);font-size:.78rem;font-family:var(--mono);letter-spacing:.06em}
+/* ---------- Reveal ---------- */
+.js .reveal{opacity:0;translate:0 18px;transition:opacity .8s ease,translate .8s ease}
+.js .reveal.is-in{opacity:1;translate:0 0}
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .calc-build{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .load-list{max-height:340px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .nav{gap:16px}
+  .brand-word{display:none}
+  .pillar{grid-template-columns:1fr;gap:4px}
+  .pillar-num{padding-top:0}
+  .grid,.grid-2{grid-template-columns:1fr}
+  .page-head{padding-top:56px}
+  .hero-word{letter-spacing:.5em}
+  .load-row,.load-head{grid-template-columns:1fr 62px 40px 52px 46px 24px;gap:6px}
+  .readouts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .load-row,.load-head{grid-template-columns:1fr 56px 36px 48px 42px 22px}
+  .readouts{grid-template-columns:1fr}
+}
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bg-img.one,.bg-img.two,.scroll-cue span{animation:none}
+  .js .reveal,.route{opacity:1;translate:none;transition:none;animation:none}
+}
+</style>
+</head>
+<body class="page-home">
+
+<!-- ARC mark, defined once -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arc-mark" viewBox="0 0 1000 470">
+    <g fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="square">
+      <path d="M62 440 V64 H938 V256"/>
+      <path d="M150 404 V128 H318 V404"/>
+      <path d="M196 300 H272"/>
+      <path d="M376 404 V128 H545 V262 H452 L586 404"/>
+      <path d="M800 128 H626 V404 H800"/>
+    </g>
+    <path d="M886 258 H990 L938 384 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- Animated background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-img one"></div>
+  <div class="bg-img two"></div>
+  <div class="bg-veil"></div>
+</div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="ARC Laboratory — home">
+      <span class="logo logo-sm"><svg viewBox="0 0 1000 470"><use href="#arc-mark"/></svg></span>
+      <span class="brand-word">Laboratory</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#/projects">Projects</a>
+      <a href="#/calculator">Calculator</a>
+      <a href="#/elsewhere">Elsewhere</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="route" id="route-home">
+    <div class="hero">
+      <div class="logo logo-lg"><svg viewBox="0 0 1000 470"><use href="#arc-mark"/></svg></div>
+      <p class="hero-word">Laboratory</p>
+      <p class="hero-line">Custom LiFePO₄ power. Built to last. Built to be repaired.</p>
+      <p class="hero-sub">Home battery backup &amp; off-grid solar &middot; Volcán, Panamá</p>
+      <button class="scroll-cue" type="button" data-scroll="#pillars" aria-label="Scroll to content"><span></span></button>
+    </div>
+
+    <div id="pillars" class="wrap">
+      <!-- 01 PROJECTS -->
+      <section class="pillar reveal">
+        <span class="pillar-num">01</span>
+        <div class="pillar-body">
+          <h2>Projects</h2>
+          <p>Every battery is built to the exact size and specification of the home it serves &mdash; from permanent whole-home banks to modular, 3D-printed portable systems designed to be upgraded and repaired for decades.</p>
+          <a class="link-arrow" href="#/projects">See completed builds</a>
+        </div>
+      </section>
+
+      <!-- 02 CALCULATOR (featured) -->
+      <section class="pillar pillar-feature reveal">
+        <span class="pillar-num">02</span>
+        <div class="pillar-body">
+          <h2>Home Energy Calculator</h2>
+          <p>Estimate your home's average power draw and daily energy use &mdash; the first step to sizing a battery and solar system that actually fits.</p>
+          <a class="link-arrow" href="#/calculator">Open the calculator</a>
+        </div>
+        <div class="calc-slot" data-calculator-mount data-compact="true" data-height="520">
+          <div class="calc-placeholder"></div>
+        </div>
+      </section>
+
+      <!-- 03 ELSEWHERE -->
+      <section class="pillar pillar-quiet reveal">
+        <span class="pillar-num">03</span>
+        <div class="pillar-body">
+          <h2>Elsewhere</h2>
+          <p>Build videos on YouTube and open, printable designs on Printables and MakerWorld &mdash; plus spotlights on whatever has just been released.</p>
+          <a class="link-arrow" href="#/elsewhere">Videos &amp; models</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="route" id="route-projects" hidden>
+    <main class="wrap">
+      <section class="page-head reveal">
+        <p class="eyebrow">01 &mdash; Projects</p>
+        <h1>Built to spec. Built to last.</h1>
+        <p class="lead">A selection of completed systems and the modular designs behind them. Every build is sized to its owner, and every part is meant to be opened, repaired and upgraded rather than thrown away.</p>
+      </section>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="whole-home">Whole-home</button>
+        <button class="chip" data-filter="modular">Modular &amp; portable</button>
+        <button class="chip" data-filter="workshop">Workshop</button>
+      </div>
+
+      <div id="project-grid" class="grid"></div>
+
+      <section class="principles reveal" aria-label="Design principles">
+        <div><h3>Custom-sized</h3><p>Capacity, voltage and layout built around the client's loads &mdash; not a catalog.</p></div>
+        <div><h3>Modular</h3><p>Self-contained modules that stack, swap and expand as needs grow.</p></div>
+        <div><h3>Repairable</h3><p>Printed parts, standard fasteners and readable layouts. Any piece can be replaced.</p></div>
+        <div><h3>Long-life LiFePO₄</h3><p>Chemistry and build quality chosen for decades of service.</p></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section class="route" id="route-calculator" hidden>
+    <main class="wrap">
+      <section class="page-head reveal">
+        <p class="eyebrow">02 &mdash; Calculator</p>
+        <h1>Know your load before you size your system.</h1>
+        <p class="lead">Add up the appliances in your home to estimate average power and daily energy use. It's the number everything else &mdash; battery capacity, inverter size, solar array &mdash; is built from.</p>
+      </section>
+
+      <section class="calc-stage reveal">
+        <div id="calculator-app" class="calc-slot calc-slot-lg" data-calculator-mount data-height="760"></div>
+      </section>
+
+      <section class="principles reveal" aria-label="What the calculator estimates">
+        <div><h3>Daily energy</h3><p>Total kilowatt-hours your household uses per day.</p></div>
+        <div><h3>Average &amp; peak power</h3><p>Continuous load and worst-case surge, for inverter sizing.</p></div>
+        <div><h3>Battery sizing</h3><p>Capacity for your chosen days of autonomy.</p></div>
+        <div><h3>Solar sizing</h3><p>An array estimate to keep that battery full.</p></div>
+      </section>
+
+      <p class="aside reveal" data-android-wrap hidden>
+        Prefer your phone? The calculator is also available as an <a data-android-link href="#">Android app</a>.
+      </p>
+    </main>
+  </section>
+
+  <!-- ================= ELSEWHERE ================= -->
+  <section class="route" id="route-elsewhere" hidden>
+    <main class="wrap">
+      <section class="page-head reveal">
+        <p class="eyebrow">03 &mdash; Elsewhere</p>
+        <h1>Follow the work.</h1>
+        <p class="lead">Build logs and walkthroughs on video, and the modular designs themselves as open, printable models.</p>
+      </section>
+
+      <div id="channels" class="channels"></div>
+
+      <section class="spotlights">
+        <h2 class="section-title">Spotlight</h2>
+        <div id="spotlight-grid" class="grid grid-2"></div>
+      </section>
+    </main>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-id">
+      <strong>ARC Laboratory</strong>
+      <span>Volcán, Chiriquí &middot; Panamá</span>
+    </div>
+    <div class="foot-links">
+      <a href="#/projects">Projects</a>
+      <a href="#/calculator">Calculator</a>
+      <a href="#/elsewhere">Elsewhere</a>
+      <a data-contact-email href="#">Contact</a>
+    </div>
+  </div>
+  <p class="fine">&copy; <span data-year></span> ARC Laboratory &mdash; Built to last. Built to be repaired.</p>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Project details">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <div class="lb-media">
+    <button class="lb-nav prev" aria-label="Previous image">&#8249;</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav next" aria-label="Next image">&#8250;</button>
+  </div>
+  <div id="lb-thumbs" class="lb-thumbs"></div>
+  <div class="lb-info">
+    <h2 id="lb-title"></h2>
+    <p id="lb-caption" class="lb-caption"></p>
+    <div id="lb-body"></div>
+    <dl id="lb-specs" class="specs"></dl>
+  </div>
+</dialog>
+
+<div class="toast" data-toast aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   SITE CONFIG — links, contact, calculator hook-up
+   ========================================================== */
+window.ARC_CONFIG = {
+  contactEmail: "hello@example.com",
+  androidAppUrl: "",
+  links: { youtube: "#", printables: "#", makerworld: "#" },
+  /* calculator.mode:
+     "builtin" → the interactive calculator below (default)
+     "iframe"  → embeds `src` instead
+     "script"  → loads `src`; it should render into [data-calculator-mount]
+     "none"    → leaves the placeholder */
+  calculator: { mode: "builtin", src: "", height: 760 }
+};
+
+/* ==========================================================
+   PROJECTS — add an object per build.
+   images[].src points at /assets; if the file isn't there yet,
+   `fallback` is shown instead (swap in your own photos anytime).
+   ========================================================== */
+window.ARC_PROJECTS = [
+  {
+    title: "Modular Portable Power Cart",
+    category: "modular",
+    tags: ["Portable", "3D-printed", "Stackable"],
+    summary: "Stackable power modules in 3D-printed enclosures, each with its own monitor, breaker and outputs, with an AC inverter on top.",
+    details: [
+      "Each module is a self-contained unit with a battery monitor, DC breaker, USB outputs and DC connectors on the front. Modules stack, and the inverter rides on top, so capacity can grow by simply adding another layer.",
+      "The enclosure is made of separate printed panels held on with standard screws, so a damaged shell, a failed meter or a worn connector can be replaced without touching the cells. Designed from the ground up in CAD."
+    ],
+    specs: [["Enclosure","3D-printed, modular"],["Outputs","AC, USB-A/C, DC"],["Mobility","Casters + carry handles"]],
+    images: [
+      { src:"assets/portable-cart.jpg", alt:"Two-module portable power cart on casters", caption:"Finished system — two stacked modules and an AC inverter", focus:"50% 40%",
+        fallback:"https://images.pexels.com/photos/24859620/pexels-photo-24859620.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" },
+      { src:"assets/portable-cad.jpg", alt:"CAD render of the modular enclosure", caption:"Enclosure design — modular frame, handles and front panel",
+        fallback:"https://images.pexels.com/photos/31137459/pexels-photo-31137459.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" },
+      { src:"assets/portable-xray.jpg", alt:"Transparent render showing internal layout", caption:"Internal layout — cell bays, rails and interlocks",
+        fallback:"https://images.pexels.com/photos/20341728/pexels-photo-20341728.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }
+    ]
+  },
+  {
+    title: "Rack-Style Packs with Integrated BMS",
+    category: "whole-home",
+    tags: ["Whole-home", "LiFePO₄", "Printed fixtures"],
+    summary: "Shelf-mounted large-format packs, each with its own BMS, printed cell fixtures and terminal covers, feeding wall-mounted inverters.",
+    details: [
+      "Each pack is its own serviceable unit: a BMS with a status panel, printed cell retainers and busbar covers, and clear cable routing. A pack can be isolated and serviced while the others keep working, and more packs can be added alongside as the system grows."
+    ],
+    images: [{ src:"assets/rack-bms.jpg", alt:"Stacked LiFePO₄ packs with BMS on wooden shelves under wall-mounted inverters",
+      fallback:"https://images.pexels.com/photos/37177072/pexels-photo-37177072.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }]
+  },
+  {
+    title: "Whole-Home Bank with MPPT & Monitoring",
+    category: "whole-home",
+    tags: ["Whole-home", "Solar", "Off-grid"],
+    summary: "A shelf-mounted bank of large-format prismatic cells with MPPT charge control, battery monitoring and DC protection mounted above.",
+    details: [
+      "Cells are arranged in neat, labeled groups with printed fixtures and insulated busbars. The charge controller, monitor and breakers live on a wall panel directly above, so every part of the system can be seen and reached at a glance."
+    ],
+    images: [{ src:"assets/whole-home-bank.jpg", alt:"Two-shelf LiFePO₄ battery bank with MPPT controller and monitor panel",
+      fallback:"https://images.pexels.com/photos/34452902/pexels-photo-34452902.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }]
+  },
+  {
+    title: "Printed Monitoring Panel",
+    category: "modular",
+    tags: ["Monitoring", "3D-printed", "Component"],
+    summary: "A printed front panel combining a DC battery monitor, an AC power meter and a guarded switch.",
+    details: [
+      "A single drop-in panel shows battery state and AC output together. Like everything else here, it's a printed shell with standard fasteners — easy to reprint, re-lay or swap for a different meter."
+    ],
+    images: [{ src:"assets/monitor-panel.jpg", alt:"Hand holding a printed panel with battery monitor and AC meter", focus:"50% 40%",
+      fallback:"https://images.pexels.com/photos/39712866/pexels-photo-39712866.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }]
+  },
+  {
+    title: "24 V 8-Cell Pack",
+    category: "modular",
+    tags: ["Compact", "3D-printed", "LiFePO₄"],
+    summary: "Eight large-format cells with printed base and busbar covers and a front-mounted capacity meter in a printed bezel.",
+    specs: [["Configuration","8S LiFePO₄ (24 V nominal)"],["Capacity","~300 Ah class"]],
+    images: [{ src:"assets/pack-8s.jpg", alt:"Eight-cell LiFePO₄ pack with printed covers and capacity meter",
+      fallback:"https://images.pexels.com/photos/3639037/pexels-photo-3639037.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }]
+  },
+  {
+    title: "Cell Bank Assembly",
+    category: "workshop",
+    tags: ["Workshop", "Process"],
+    summary: "Benching, charging and assembling a large bank of prismatic cells, with busbars staged and ready.",
+    details: [
+      "Long-lived packs start on the bench: cells are brought up together, checked, and only then assembled. A well-matched, carefully built bank is what lets a system keep performing for decades."
+    ],
+    images: [{ src:"assets/cell-bench.jpg", alt:"Rows of LiFePO₄ cells on a workbench with busbars and a charger",
+      fallback:"https://images.pexels.com/photos/698485/pexels-photo-698485.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" }]
+  }
+];
+
+/* ==========================================================
+   SPOTLIGHTS — newest first (auto-sorted by date)
+   platform: "youtube" | "printables" | "makerworld"
+   ========================================================== */
+window.ARC_SPOTLIGHTS = [
+  {
+    platform:"printables", type:"3D model", date:"2025-01-15",
+    title:"Modular Battery Module Shell",
+    blurb:"The printable enclosure family behind the portable power cart: stackable shells, handles and front panels designed to be reprinted, reconfigured and repaired.",
+    url:"#", image:"assets/portable-cad.jpg",
+    fallback:"https://images.pexels.com/photos/31137459/pexels-photo-31137459.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+  },
+  {
+    platform:"youtube", type:"Video", date:"2025-01-01",
+    title:"Building a Portable Power Cart, Start to Finish",
+    blurb:"A walkthrough of the design philosophy and build of a modular, upgradeable portable power system.",
+    url:"#", image:"assets/portable-cart.jpg",
+    fallback:"https://images.pexels.com/photos/24859620/pexels-photo-24859620.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+  }
+];
+</script>
+
+<script>
+/* ==========================================================
+   main.js — background, nav, footer, reveal, router helpers
+   ========================================================== */
+(function () {
+  const cfg = window.ARC_CONFIG || {};
+  document.documentElement.classList.add('js');
+
+  /* Background photo probe: if assets/color-scheme.jpg exists, use it. */
+  const probe = new Image();
+  probe.onload = () => document.body.classList.add('has-photo');
+  probe.onerror = () => document.body.classList.remove('has-photo');
+  probe.src = 'assets/color-scheme.jpg';
+  requestAnimationFrame(() => document.body.classList.add('is-ready'));
+
+  /* Footer year + contact */
+  document.querySelectorAll('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
+  document.querySelectorAll('[data-contact-email]').forEach(a => {
+    if (cfg.contactEmail) a.href = 'mailto:' + cfg.contactEmail;
+  });
+  const aw = document.querySelector('[data-android-wrap]');
+  if (aw && cfg.androidAppUrl) { aw.hidden = false; aw.querySelector('[data-android-link]').href = cfg.androidAppUrl; }
+
+  /* Toast */
+  window.toast = function (msg) {
+    const t = document.querySelector('[data-toast]');
+    if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(() => t.classList.remove('show'), 2200);
+  };
+
+  /* Image fallback chain: /assets/... → remote stand-in → placeholder */
+  window.ARCimg = function (img) {
+    const fb = img.getAttribute('data-fb');
+    if (fb) { img.removeAttribute('data-fb'); img.src = fb; return; }
+    const th = img.closest('.thumb'); if (th) th.classList.add('missing');
+  };
+
+  /* Scroll cue */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-scroll]');
+    if (!b) return;
+    const el = document.querySelector(b.dataset.scroll);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* Reveal-on-scroll */
+  window.ARCreveal = function (root) {
+    const items = (root || document).querySelectorAll('.reveal:not(.is-in)');
+    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) {
+          en.target.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(el => io.observe(el));
+  };
+
+  /* ---------- Router ---------- */
+  const PAGES = {
+    '':          { el: '#route-home',       title: 'ARC Laboratory — Custom LiFePO₄ Batteries & Off-Grid Power · Volcán, Panamá', desc: 'Custom-built LiFePO₄ home battery backups and off-grid solar systems in Volcán, Panamá. Modular, repairable, and designed to last decades.' },
+    'projects':  { el: '#route-projects',   title: 'Projects — ARC Laboratory', desc: 'Completed custom LiFePO₄ battery builds: whole-home banks, modular rack packs and portable 3D-printed power systems.' },
+    'calculator':{ el: '#route-calculator', title: 'Home Energy Calculator — ARC Laboratory', desc: 'Estimate your home\u2019s average power and daily energy use to size a battery backup or off-grid solar system.' },
+    'elsewhere': { el: '#route-elsewhere',  title: 'Elsewhere — ARC Laboratory', desc: 'Build videos, printable 3D models and spotlights from ARC Laboratory on YouTube, Printables and MakerWorld.' }
+  };
+
+  function current() {
+    const h = location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+    return PAGES[h] ? h : '';
+  }
+
+  function render() {
+    const key = current(), page = PAGES[key];
+    document.querySelectorAll('.route').forEach(s => { s.hidden = true; });
+    const sec = document.querySelector(page.el);
+    sec.hidden = false;
+    sec.querySelectorAll('.reveal').forEach(el => el.classList.remove('is-in'));
+    document.title = page.title;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', page.desc);
+    document.querySelectorAll('.nav a').forEach(a => {
+      a.classList.toggle('is-current', a.getAttribute('href') === '#/' + (key || ''));
+    });
+    document.body.classList.toggle('page-home', key === '');
+    document.body.classList.toggle('page-inner', key !== '');
+    window.ARCreveal(sec);
+    const html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  }
+
+  window.addEventListener('hashchange', render);
+  window.ARCroute = render;
+  render();
+  window.ARCreveal(document);
+})();
+</script>
+
+<script>
+/* ==========================================================
+   projects.js — grid, filters, lightbox
+   ========================================================== */
+(function () {
+  const data = window.ARC_PROJECTS || [];
+  const grid = document.getElementById('project-grid');
+  const dlg = document.getElementById('lightbox');
+  if (!grid || !dlg) return;
+  const els = {
+    img: document.getElementById('lb-img'),
+    title: document.getElementById('lb-title'),
+    caption: document.getElementById('lb-caption'),
+    body: document.getElementById('lb-body'),
+    specs: document.getElementById('lb-specs'),
+    thumbs: document.getElementById('lb-thumbs'),
+    prev: dlg.querySelector('.prev'),
+    next: dlg.querySelector('.next')
+  };
+  const labels = { 'whole-home': 'Whole-home', modular: 'Modular', workshop: 'Workshop' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  let current = null, idx = 0;
+
+  grid.innerHTML = data.map((p, i) => {
+    const first = p.images[0] || {};
+    const pos = first.focus ? `style="object-position:${first.focus}"` : '';
+    return `
+    <button class="card" data-cat="${p.category}" data-i="${i}" aria-label="Open ${esc(p.title)}">
+      <div class="thumb">
+        <span class="badge">${labels[p.category] || esc(p.category)}</span>
+        ${p.images.length > 1 ? `<span class="count">${p.images.length} photos</span>` : ''}
+        <img src="${esc(first.src || '')}" alt="${esc(first.alt || p.title)}" loading="lazy" ${pos}
+             data-fb="${esc(first.fallback || '')}" onerror="ARCimg(this)">
+      </div>
+      <div class="card-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      </div>
+    </button>`;
+  }).join('');
+
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (card) open(data[+card.dataset.i]);
+  });
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      const f = chip.dataset.filter;
+      grid.querySelectorAll('.card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+    });
+  });
+
+  function open(p) {
+    if (!p || !p.images || !p.images.length) return;
+    current = p; idx = 0;
+    els.title.textContent = p.title;
+    els.body.innerHTML = (p.details || [p.summary]).map(t => `<p>${esc(t)}</p>`).join('');
+    els.specs.innerHTML = (p.specs || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    els.thumbs.innerHTML = p.images.length > 1
+      ? p.images.map((im, i) => `<button data-t="${i}" aria-label="Image ${i + 1}"><img src="${esc(im.src || '')}" alt="" data-fb="${esc(im.fallback || '')}" onerror="ARCimg(this)"></button>`).join('')
+      : '';
+    show(0);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function show(i) {
+    const n = current.images.length;
+    idx = (i + n) % n;
+    const im = current.images[idx];
+    els.img.removeAttribute('data-fb');
+    els.img.onerror = () => { const fb = im.fallback; if (fb) { els.img.onerror = null; els.img.src = fb; } };
+    els.img.src = im.src || im.fallback || '';
+    els.img.alt = im.alt || current.title;
+    els.caption.textContent = im.caption || '';
+    els.prev.hidden = els.next.hidden = n < 2;
+    els.thumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('is-active', k === idx));
+  }
+  els.prev.addEventListener('click', () => show(idx - 1));
+  els.next.addEventListener('click', () => show(idx + 1));
+  els.thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.t); });
+  dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+
+<script>
+/* ==========================================================
+   elsewhere.js — channel cards + spotlights
+   ========================================================== */
+(function () {
+  const cfg = window.ARC_CONFIG || {};
+  const links = cfg.links || {};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const PLATFORMS = {
+    youtube:    { name:'YouTube',    blurb:'Build logs, walkthroughs and explainers.', cta:'Watch on YouTube' },
+    printables: { name:'Printables', blurb:'Printable parts and modular battery designs.', cta:'View on Printables' },
+    makerworld: { name:'MakerWorld', blurb:'Print-ready models and project files.', cta:'View on MakerWorld' }
+  };
+  const channels = document.getElementById('channels');
+  channels.innerHTML = Object.entries(PLATFORMS).map(([key, p]) => {
+    const url = links[key];
+    const off = !url || url === '#';
+    return `<a class="channel ${off ? 'is-off' : ''}" href="${off ? '#' : esc(url)}" target="_blank" rel="noopener">
+      <h3>${p.name}</h3><p>${p.blurb}</p></a>`;
+  }).join('');
+
+  const grid = document.getElementById('spotlight-grid');
+  const list = (window.ARC_SPOTLIGHTS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  if (!list.length) { grid.outerHTML = '<p class="lead">Nothing spotlighted right now — check back soon.</p>'; return; }
+  grid.innerHTML = list.map(s => {
+    const p = PLATFORMS[s.platform] || { name: s.platform, cta: 'View' };
+    const img = s.image || (s.youtubeId ? `https://i.ytimg.com/vi/${esc(s.youtubeId)}/hqdefault.jpg` : '');
+    const off = !s.url || s.url === '#';
+    const date = s.date ? new Date(s.date + 'T00:00:00').toLocaleDateString('en', { year:'numeric', month:'short' }) : '';
+    return `
+    <article class="card static">
+      <div class="thumb">
+        <span class="badge">${esc(p.name)}</span>
+        ${img ? `<img src="${esc(img)}" alt="${esc(s.title)}" loading="lazy" data-fb="${esc(s.fallback || '')}" onerror="ARCimg(this)">` : ''}
+      </div>
+      <div class="card-body">
+        <span class="meta">${esc(s.type || '')}${s.type && date ? ' · ' : ''}${date}</span>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.blurb)}</p>
+        <a class="card-link ${off ? 'is-off' : ''}" href="${off ? '#' : esc(s.url)}" target="_blank" rel="noopener">${off ? 'Link coming soon' : esc(p.cta)}</a>
+      </div>
+    </article>`;
+  }).join('');
+})();
+</script>
+
+<script>
+/* ==========================================================
+   calculator.js — home energy estimator
+   Renders into every [data-calculator-mount]. State persists
+   in localStorage so the home preview and the full page agree.
+   ========================================================== */
+(function () {
+  const cfg = (window.ARC_CONFIG || {}).calculator || {};
+  const mounts = () => Array.from(document.querySelectorAll('[data-calculator-mount]'));
+  const KEY = 'arc-calc-v1';
+
+  const PRESETS = {
+    'Cooling & comfort': [
+      ['Ceiling fan', 65, 1, 10, 1.2],
+      ['Window A/C (12k BTU)', 1100, 1, 6, 2.5],
+      ['Standing fan', 50, 1, 8, 1.5]
+    ],
+    'Kitchen': [
+      ['Refrigerator', 150, 1, 8, 3],
+      ['Microwave', 1200, 1, 0.3, 1.5],
+      ['Blender', 400, 1, 0.15, 2],
+      ['Coffee maker', 900, 1, 0.2, 1.3],
+      ['Electric kettle', 1500, 1, 0.2, 1.3]
+    ],
+    'Water & pumps': [
+      ['Well / pressure pump', 750, 1, 1, 3],
+      ['Sump pump', 400, 1, 0.5, 2.5]
+    ],
+    'Electronics & comms': [
+      ['LED lighting', 9, 12, 5, 1],
+      ['Router / Starlink', 60, 1, 24, 1],
+      ['Laptop', 65, 1, 6, 1],
+      ['TV', 100, 1, 4, 1.2],
+      ['Phone chargers', 20, 3, 3, 1]
+    ],
+    'Laundry & cleaning': [
+      ['Washing machine', 500, 1, 0.6, 2.5],
+      ['Vacuum', 900, 1, 0.3, 2]
+    ],
+    'Workshop & outdoor': [
+      ['Drill / driver', 500, 1, 0.4, 2.5],
+      ['Angle grinder', 1200, 1, 0.3, 2.5],
+      ['Electric fence charger', 8, 1, 24, 1],
+      ['Security cameras + NVR', 45, 1, 24, 1]
+    ]
+  };
+  const FLAT = [];
+  Object.values(PRESETS).forEach(g => g.forEach(x => FLAT.push({ n: x[0], w: x[1], q: x[2], h: x[3], s: x[4] })));
+
+  const DEFAULT = {
+    items: [
+      { n:'Refrigerator', w:150, q:1, h:8, s:3 },
+      { n:'LED lighting', w:9, q:12, h:5, s:1 },
+      { n:'Well / pressure pump', w:750, q:1, h:1, s:3 },
+      { n:'Router / Starlink', w:60, q:1, h:24, s:1 },
+      { n:'Ceiling fan', w:65, q:2, h:9, s:1.2 },
+      { n:'Washing machine', w:500, q:1, h:0.6, s:2.5 }
+    ],
+    days: 2, dod: 90, volts: 48, sun: 5, eff: 92
+  };
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.items)) return Object.assign({}, DEFAULT, o); }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT));
+  }
+  let S = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  const num = (v, d = 0) => {
+    const n = parseFloat(v); return isNaN(n) ? d : n;
+  };
+  function compute() {
+    let kwh = 0, run = 0, surge = 0, avgHours = 24;
+    S.items.forEach(it => {
+      const w = num(it.w), q = Math.max(0, num(it.q, 1)), h = Math.max(0, num(it.h)), sf = Math.max(1, num(it.s, 1));
+      const p = w * q;
+      kwh += p * h / 1000;
+      run += p;
+      surge += p * (sf > 1 ? sf : 1);
+    });
+    const usable = Math.max(1, num(S.dod, 90)) / 100 * (num(S.eff, 92) / 100);
+    const battKwh = kwh > 0 ? (kwh * Math.max(1, num(S.days, 2))) / usable : 0;
+    const battAh = battKwh * 1000 / Math.max(1, num(S.volts, 48));
+    const arrayKw = kwh > 0 ? kwh / (Math.max(1, num(S.sun, 5)) * 0.75) : 0;
+    const panels = Math.ceil(arrayKw / 0.55);
+    const inv = surge > 0 ? [1500,2000,3000,4000,5000,6000,8000,10000,12000,15000].find(v => v >= surge * 1.25) || Math.ceil(surge * 1.3 / 1000) * 1000 : 0;
+    const autonomyDays = battKwh > 0 && kwh > 0 ? (battKwh * usable) / kwh : 0;
+    return { kwh, avg: kwh * 1000 / 24, run, surge, battKwh, battAh, arrayKw, panels, inv, autonomyDays };
+  }
+
+  const f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+  const f2 = n => (Math.round(n * 100) / 100).toFixed(2);
+  const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+  function rowHTML(it, i) {
+    return `<div class="load-row" data-i="${i}">
+      <input type="text" data-k="n" value="${String(it.n).replace(/"/g,'&quot;')}" aria-label="Appliance name">
+      <span class="unit" data-u="W"><input type="number" min="0" step="1" data-k="w" value="${num(it.w)}" aria-label="Watts"></span>
+      <span class="unit" data-u="×"><input type="number" min="1" step="1" data-k="q" value="${num(it.q,1)}" aria-label="Quantity"></span>
+      <span class="unit" data-u="h"><input type="number" min="0" step="0.1" data-k="h" value="${num(it.h)}" aria-label="Hours per day"></span>
+      <span class="unit" data-u="×"><input type="number" min="1" step="0.1" data-k="s" value="${num(it.s,1)}" aria-label="Surge factor"></span>
+      <button class="x" data-del="${i}" aria-label="Remove">&times;</button>
+    </div>`;
+  }
+
+  function build(mount) {
+    const compact = mount.dataset.compact === 'true';
+    const r = compute();
+    mount.innerHTML = `
+      <div class="calc">
+        <div class="calc-build">
+          <div class="calc-head">
+            <span class="calc-title">${compact ? 'Quick load check' : 'Your loads'}</span>
+            <span class="calc-hint">${compact ? 'A starting point — edit freely' : 'Edit any field. Surge = motor start multiplier.'}</span>
+          </div>
+          <div class="load-head"><span>Appliance</span><span>Watts</span><span>Qty</span><span>h/day</span><span>Surge</span><span></span></div>
+          <div class="load-list" data-list>${S.items.map(rowHTML).join('')}</div>
+          <div class="calc-add">
+            <select class="select" data-add aria-label="Add a common load">
+              <option value="">Add a common load…</option>
+              ${Object.keys(PRESETS).map(g => `<optgroup label="${g}">${PRESETS[g].map(p => `<option value="${p[0]}">${p[0]} · ${p[1]} W</option>`).join('')}</optgroup>`).join('')}
+            </select>
+            <button class="btn" data-custom>+ Custom load</button>
+            ${compact ? '' : '<button class="btn" data-reset>Reset</button>'}
+          </div>
+        </div>
+        <div class="calc-side">
+          <div class="readouts">
+            <div class="hi"><span>Daily energy</span><b data-o="kwh">${f1(r.kwh)} kWh</b></div>
+            <div class="hi"><span>Average power</span><b data-o="avg">${fmt(r.avg)} W</b></div>
+            <div><span>Peak running</span><b data-o="run">${fmt(r.run)} W</b></div>
+            <div><span>Worst-case surge</span><b data-o="surge">${fmt(r.surge)} W</b></div>
+            <div><span>Battery capacity</span><b data-o="batt">${f1(r.battKwh)} kWh</b></div>
+            <div><span>Array estimate</span><b data-o="arr">${f2(r.arrayKw)} kWp</b></div>
+          </div>
+          <div class="sliders">
+            <div class="sl"><label>Days of autonomy <b data-v="days">${S.days}</b></label>
+              <input type="range" min="1" max="4" step="0.5" data-s="days" value="${S.days}"></div>
+            <div class="sl"><label>Usable depth of discharge <b data-v="dod">${S.dod}%</b></label>
+              <input type="range" min="50" max="100" step="1" data-s="dod" value="${S.dod}"></div>
+            <div class="sl"><label>Peak sun hours / day <b data-v="sun">${S.sun}</b></label>
+              <input type="range" min="3" max="7" step="0.1" data-s="sun" value="${S.sun}"></div>
+            <div class="sl"><label>Inverter efficiency <b data-v="eff">${S.eff}%</b></label>
+              <input type="range" min="80" max="98" step="1" data-s="eff" value="${S.eff}"></div>
+          </div>
+          <div class="volts" role="group" aria-label="System voltage">
+            ${[12,24,48].map(v => `<button data-volt="${v}" class="${+S.volts === v ? 'is-active' : ''}">${v} V</button>`).join('')}
+          </div>
+          <p class="calc-note2">
+            ≈ <b data-o="ah">${fmt(r.battAh)}</b> Ah at ${S.volts} V ·
+            inverter ≈ <b data-o="inv">${fmt(r.inv)} W</b> ·
+            array ≈ <b data-o="pan">${r.panels}</b> × 550 W panels ·
+            runtime ≈ <b data-o="aut">${f1(r.autonomyDays)}</b> days
+          </p>
+          <div class="calc-actions">
+            ${compact ? '<a class="btn btn-solid" href="#/calculator" style="text-decoration:none">Full calculator</a>'
+                      : '<button class="btn btn-solid" data-copy>Copy summary</button><button class="btn" data-reset>Reset</button>'}
+          </div>
+        </div>
+      </div>`;
+    mount.classList.add('is-live');
+  }
+
+  function renderAll() { mounts().forEach(build); }
+  function refresh() {
+    const r = compute();
+    document.querySelectorAll('[data-calculator-mount]').forEach(m => {
+      const set = (k, v) => { const el = m.querySelector(`[data-o="${k}"]`); if (el) el.textContent = v; };
+      set('kwh', f1(r.kwh) + ' kWh'); set('avg', fmt(r.avg) + ' W');
+      set('run', fmt(r.run) + ' W'); set('surge', fmt(r.surge) + ' W');
+      set('batt', f1(r.battKwh) + ' kWh'); set('arr', f2(r.arrayKw) + ' kWp');
+      set('ah', fmt(r.battAh)); set('inv', fmt(r.inv) + ' W'); set('pan', r.panels); set('aut', f1(r.autonomyDays));
+      const dv = m.querySelector('[data-v="days"]'); if (dv) dv.textContent = S.days;
+      const dd = m.querySelector('[data-v="dod"]'); if (dd) dd.textContent = S.dod + '%';
+      const ds = m.querySelector('[data-v="sun"]'); if (ds) ds.textContent = S.sun;
+      const de = m.querySelector('[data-v="eff"]'); if (de) de.textContent = S.eff + '%';
+      m.querySelectorAll('[data-volt]').forEach(b => b.classList.toggle('is-active', +b.dataset.volt === +S.volts));
+    });
+    save();
+  }
+
+  document.addEventListener('input', e => {
+    const row = e.target.closest('.load-row');
+    if (row && e.target.dataset.k) {
+      const i = +row.dataset.i;
+      const k = e.target.dataset.k;
+      S.items[i][k] = (k === 'n') ? e.target.value : num(e.target.value, 0);
+      refresh(); return;
+    }
+    const sl = e.target.closest('input[type=range][data-s]');
+    if (sl) { S[sl.dataset.s] = num(sl.value); refresh(); }
+  });
+
+  document.addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if (del) { S.items.splice(+del.dataset.del, 1); renderAll(); return; }
+    const volt = e.target.closest('[data-volt]');
+    if (volt) { S.volts = +volt.dataset.volt; renderAll(); return; }
+    const custom = e.target.closest('[data-custom]');
+    if (custom) { S.items.push({ n:'New load', w:100, q:1, h:2, s:1 }); renderAll(); return; }
+    const reset = e.target.closest('[data-reset]');
+    if (reset) { S = JSON.parse(JSON.stringify(DEFAULT)); renderAll(); toast('Calculator reset'); return; }
+    const copy = e.target.closest('[data-copy]');
+    if (copy) {
+      const r = compute();
+      const txt =
+`ARC Laboratory — home energy estimate
+Loads listed: ${S.items.length}
+Daily energy: ${f1(r.kwh)} kWh
+Average power: ${fmt(r.avg)} W
+Peak running: ${fmt(r.run)} W
+Worst-case surge: ${fmt(r.surge)} W
+Suggested inverter: ${fmt(r.inv)} W
+Battery (${S.days} day autonomy, ${S.dod}% DoD, ${S.volts} V): ${f1(r.battKwh)} kWh ≈ ${fmt(r.battAh)} Ah
+Solar array: ${f2(r.arrayKw)} kWp ≈ ${r.panels} × 550 W panels
+Peak sun hours used: ${S.sun}
+— generated at arclaboratory`;
+      navigator.clipboard && navigator.clipboard.writeText(txt);
+      toast('Summary copied');
+      return;
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const addSel = e.target.closest('select[data-add]');
+    if (addSel && addSel.value) {
+      const found = FLAT.find(x => x.n === addSel.value);
+      if (found) S.items.push(Object.assign({}, found));
+      addSel.value = '';
+      renderAll();
+    }
+  });
+
+  /* Hook-up: builtin | iframe | script | none */
+  function hookup() {
+    const mode = (cfg.mode || 'builtin').toLowerCase();
+    if (mode === 'builtin') { renderAll(); return; }
+    if (mode === 'iframe' && cfg.src) {
+      mounts().forEach(m => {
+        const fr = document.createElement('iframe');
+        fr.src = cfg.src; fr.title = 'ARC Laboratory home energy calculator';
+        fr.loading = 'lazy'; fr.className = 'calc-frame';
+        fr.style.height = (m.dataset.height || cfg.height || 720) + 'px';
+        m.innerHTML = ''; m.appendChild(fr); m.classList.add('is-live');
+      });
+      return;
+    }
+    if (mode === 'script' && cfg.src) {
+      const s = document.createElement('script');
+      s.src = cfg.src; s.defer = true;
+      s.onload = () => mounts().forEach(m => m.classList.add('is-live'));
+      document.body.appendChild(s);
+    }
+  }
+
+  /* Re-render when the calculator route becomes visible (sizes/layout) */
+  window.addEventListener('hashchange', () => {
+    if (location.hash.replace(/^#\/?/, '').startsWith('calculator') && (cfg.mode || 'builtin') === 'builtin') {
+      requestAnimationFrame(renderAll);
+    }
+  });
+
+  hookup();
+})();
+</script>
+</body>
+</html>
